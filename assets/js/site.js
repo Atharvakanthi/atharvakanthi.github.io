@@ -38,6 +38,21 @@
     if(prog){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
   }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn=$('.menu'),navLinks=$('#navLinks');
+  if(menuBtn&&navLinks){
+    function setMenu(open){
+      navLinks.classList.toggle('open',open);
+      menuBtn.classList.toggle('open',open);
+      menuBtn.setAttribute('aria-expanded',open?'true':'false');
+    }
+    menuBtn.addEventListener('click',function(){setMenu(!navLinks.classList.contains('open'))});
+    navLinks.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+    addEventListener('resize',function(){if(innerWidth>820)setMenu(false)});
+  }
+
   var secs=$$('section[id]'),navA=$$('.links a[href^="#"],.links a[href^="index.html#"],.links a[href^="/#"]');
   if(secs.length&&'IntersectionObserver' in window){
     var so=new IntersectionObserver(function(es){es.forEach(function(e){
