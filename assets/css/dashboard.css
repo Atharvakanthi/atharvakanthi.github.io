@@ -127,6 +127,7 @@ button { font: inherit; color: inherit; }
   cursor: pointer; font-size: 13px; white-space: nowrap;
   transition: color .15s ease-out, border-color .15s ease-out;
 }
+a.ibtn { text-decoration: none; }
 .ibtn svg { width: 16px; height: 16px; flex: none; }
 @media (hover: hover) and (pointer: fine) { .ibtn:hover { color: var(--text-primary); border-color: var(--border-strong); } }
 .ibtn:active { transform: scale(0.97); }
