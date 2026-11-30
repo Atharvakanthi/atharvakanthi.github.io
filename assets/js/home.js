@@ -21,24 +21,6 @@
   }
   function scrollToY(y) { if (lenis) lenis.scrollTo(y, { duration: 1 }); else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
 
-  /* ---------- Agent scene: scroll picks the stage ---------- */
-  var sc = document.getElementById('agent');
-  if (sc) {
-    var lis = $$('.steps li', sc), figs = $$('.frame figure', sc), bar = $('.pbar i', sc), n = lis.length, last = -1;
-    var setStage = function (i) {
-      if (i === last) return; last = i;
-      lis.forEach(function (e, k) { e.classList.toggle('on', k === i); e.classList.toggle('done', k < i); });
-      figs.forEach(function (e, k) { e.classList.toggle('on', k === i); });
-    };
-    var tick = function () {
-      var r = sc.getBoundingClientRect(), span = sc.offsetHeight - innerHeight + 64;
-      var t = Math.min(1, Math.max(0, -(r.top - 64) / Math.max(1, span)));
-      setStage(Math.min(n - 1, Math.floor(t * n * 0.999)));
-      if (bar) bar.style.transform = 'scaleY(' + t + ')';
-    };
-    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
-  }
-
   /* ---------- Markets: panel, chips, globe tour ---------- */
   var M = window.MARKETS || [];
   var panel = document.getElementById('apanel');
@@ -98,25 +80,24 @@
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
       var id = c.getAttribute('data-id');
-      if (tourMode) { var i = M.map(function (m) { return m.id; }).indexOf(id); scrollToY(stepY(i)); }
-      else select(id);
+      stopAuto(); select(id);
     });
   });
   select(M[0] && M[0].id, false);
 
+  // No pinned scroll tour: the globe turns itself through the markets until the visitor touches it.
+  var auto = { timer: null, stopped: false, seen: false };
+  function stopAuto() { auto.stopped = true; clearInterval(auto.timer); }
   function startTour() {
-    if (!window.ScrollTrigger || !globe) return;
-    tourMode = innerWidth > 900 && !reduce;
-    section.classList.toggle('is-tour', tourMode);
-    if (!tourMode) return;
-    ScrollTrigger.create({
-      trigger: section, start: 'top top', end: 'bottom bottom',
-      onUpdate: function (self) {
-        var i = Math.min(M.length - 1, Math.floor(self.progress * M.length));
-        select(M[i].id, true);
-      }
-    });
-    ScrollTrigger.refresh();
+    if (reduce || !globe) return;
+    var ids = M.map(function (m) { return m.id; });
+    auto.timer = setInterval(function () {
+      if (auto.stopped || !auto.seen || document.hidden) return;
+      var i = ids.indexOf(current);
+      select(ids[(i + 1) % ids.length], true);
+    }, 6500);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { auto.seen = es[0].isIntersecting; }, { threshold: 0.4 }).observe(section);
+    else auto.seen = true;
   }
 
   function loadGlobe() {
@@ -129,7 +110,9 @@
       var g = window.PortfolioGlobe && window.PortfolioGlobe.create(canvas, {
         markers: M.map(function (m) { return { id: m.id, lat: m.lat, lng: m.lng, kind: m.kind }; }),
         colors: globeColors(),
-        onDraw: placeLabel
+        onDraw: placeLabel,
+        onDragStart: function () { stopAuto(); section.classList.add('touched'); },
+        onPick: function (id) { stopAuto(); select(id, true); }
       });
       if (!g) { section.classList.add('no-globe'); return; }
       globe = g;
@@ -147,32 +130,6 @@
       io.observe(section);
     } else loadGlobe();
   }
-
-  /* ---------- Library: type and market filters ---------- */
-  var f = { k: 'all', m: 'all' };
-  var cards = $$('.wk'), empty = $('.lib-empty');
-  function applyLib() {
-    var shown = 0;
-    cards.forEach(function (c) {
-      var on = (f.k === 'all' || c.getAttribute('data-k') === f.k) && (f.m === 'all' || c.getAttribute('data-m') === f.m);
-      c.style.display = on ? '' : 'none';
-      if (on) { shown++; if (A && !reduce) A.animate(c, { opacity: [0, 1], translateY: [6, 0], duration: 260, ease: 'outCubic' }); }
-    });
-    if (empty) empty.hidden = shown > 0;
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-  }
-  function wire(sel, attr, key) {
-    var bs = $$(sel);
-    bs.forEach(function (b) {
-      b.addEventListener('click', function () {
-        f[key] = b.getAttribute(attr);
-        bs.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        applyLib();
-      });
-    });
-  }
-  wire('.filt button', 'data-f', 'k');
-  wire('.mfilt button', 'data-m', 'm');
 
   /* ---------- radar: hill markets ---------- */
   var HM = [
