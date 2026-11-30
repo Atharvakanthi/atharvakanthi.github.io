@@ -325,3 +325,9 @@ section{padding:96px 0}
 .mb-all .chip{font-size:13px;padding:5px 12px;opacity:.55;transition:opacity .2s,border-color .2s,background .2s}
 .mb-all .chip.lit{opacity:1;border-color:var(--teal);background:var(--surface2);color:var(--ink)}
 .wx-img{aspect-ratio:900/340}
+
+.exgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.exh{font:600 13px var(--sans);color:var(--muted);margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.exgrid .tl p{text-align:left}
+#experience .ex{display:block}
+@media (max-width:900px){.exgrid{grid-template-columns:1fr;gap:36px}}

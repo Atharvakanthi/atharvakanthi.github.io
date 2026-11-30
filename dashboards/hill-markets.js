@@ -13,7 +13,8 @@
     const PARTIAL_YEAR = '2026';
     const CATS = Array.from(new Set(KEYS.flatMap(k => M[k].cats.map(c => c.cat)))).sort();
 
-    const state = DB.createState({ market: 'compare', cat: '', demand: 'median' });
+    const state = DB.createState({ market: 'compare', cat: '', demand: 'median', yf: '', yt: '', ecat: '' });
+    window.HILL = { state, KEYS, M };
     (function validate() {
       const s = state.all(), fix = {};
       if (!['compare'].concat(KEYS).includes(s.market)) fix.market = 'compare';

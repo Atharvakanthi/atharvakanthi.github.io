@@ -25,15 +25,41 @@ td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}td.n,t
 @page{size:A4;margin:15mm 13mm 16mm 13mm}
 </style>
 <style id="pf-wrap">
-html.pf-dk{filter:invert(.92) hue-rotate(180deg);background:#fff}
-html.pf-dk img,html.pf-dk video,html.pf-dk .leaflet-container,html.pf-dk .pf-keep{filter:invert(1) hue-rotate(180deg)}
 html{overflow-x:hidden}
 .pf-bar{position:fixed;right:16px;bottom:16px;z-index:99999;display:flex;gap:8px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif}
 .pf-bar a,.pf-bar button{all:unset;cursor:pointer;box-sizing:border-box;padding:10px 16px;border-radius:999px;background:#10151f;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25);font:inherit}
 .pf-bar a:hover,.pf-bar button:hover{background:#26324a}
 .pf-bar a:focus-visible,.pf-bar button:focus-visible{outline:2px solid #6aa5ff;outline-offset:2px}
-html.pf-dk .pf-bar{filter:invert(1) hue-rotate(180deg)}
+
 @media print{.pf-bar{display:none}}
+html.pf-dk{color-scheme:dark;--ink:#ede6d8;--muted:#a59d8c;--bg:#15130f;--line:#2e2a22;--accent:#a596d6;--gold:#d9a95a;--warn:#e0a54a}
+html.pf-dk body{background:var(--bg)}
+html.pf-dk [stroke="#E6E6EA"]{stroke:#2e2a22}
+html.pf-dk [fill="#717182"],html.pf-dk [fill="#9a9aa8"]{fill:#a59d8c}
+html.pf-dk [fill="#333"],html.pf-dk [fill="#0A0A0A"]{fill:#ede6d8}
+html.pf-dk [stroke="#6B5B85"]{stroke:#a596d6}html.pf-dk [fill="#6B5B85"]{fill:#a596d6}
+html.pf-dk [stroke="#2F7D6D"]{stroke:#3fb39a}html.pf-dk [fill="#2F7D6D"]{fill:#3fb39a}
+html.pf-dk [stroke="#3E6FA3"]{stroke:#6a9fe0}html.pf-dk [fill="#3E6FA3"]{fill:#6a9fe0}
+html.pf-dk [stroke="#B4532A"]{stroke:#e07a5f}html.pf-dk [fill="#B4532A"]{fill:#e07a5f}
+html.pf-dk [fill="#B9AFC9"]{fill:#6f6590}
+html.pf-dk svg text:not([fill]){fill:#ede6d8}
+html.pf-dk [style*="background:#6B5B85"]{background:#a596d6!important}html.pf-dk [style*="color:#6B5B85"]{color:#a596d6!important}
+html.pf-dk [style*="background:#C08A2E"]{background:#d9a95a!important}html.pf-dk [style*="color:#C08A2E"]{color:#d9a95a!important}
+html.pf-dk [style*="background:#2F7D6D"]{background:#3fb39a!important}html.pf-dk [style*="color:#2F7D6D"]{color:#3fb39a!important}
+html.pf-dk [style*="background:#3E6FA3"]{background:#6a9fe0!important}html.pf-dk [style*="color:#3E6FA3"]{color:#6a9fe0!important}
+html.pf-dk [style*="background:#B4532A"]{background:#e07a5f!important}html.pf-dk [style*="color:#B4532A"]{color:#e07a5f!important}
+html.pf-dk [fill="#C08A2E"]{fill:#d9a95a}html.pf-dk [stroke="#C08A2E"]{stroke:#d9a95a}
+html.pf-dk{color-scheme:dark;--ink:#ede6d8;--muted:#a59d8c;--bg:#15130f;--line:#2e2a22;--accent:#a596d6;--gold:#d9a95a;--warn:#e0a54a}
+html.pf-dk body{background:var(--bg);color:var(--ink)}
+html.pf-dk .fig,html.pf-dk .sowhat,html.pf-dk .fn{background:#1d1a15;border-color:#2e2a22}
+html.pf-dk [fill="#F6F6F8"]{fill:#1d1a15}html.pf-dk [fill="#fff"],html.pf-dk [fill="#FFFFFF"]{fill:#1d1a15}
+html.pf-dk [fill="#7A7A7A"]{fill:#a59d8c}
+html.pf-dk [stroke="#D9A21B"]{stroke:#e8b83c}html.pf-dk [fill="#D9A21B"]{fill:#e8b83c}
+html.pf-dk [fill="#8E6BB8"]{fill:#b394dd}html.pf-dk [stroke="#8E6BB8"]{stroke:#b394dd}
+html.pf-dk .page,html.pf-dk .tile,html.pf-dk .card{background:#1d1a15}
+html.pf-dk .box,html.pf-dk th{background:#24201a}
+html.pf-dk td,html.pf-dk th{border-color:#2e2a22}
+html.pf-dk a{color:#a596d6}
 </style></head><body><div class='page'><div class='cover'><div class='kicker'>Hotel market analysis</div><h1>ITC Fortune and Storii: Hotel Analysis</h1>
 <p class='sub'>What 67 hotels list for a night, October 2026 to September 2027. Published rates captured 29 September to 2 October 2026.</p></div>
 <div class='box'><b class='t'>What this is, and what it is not</b>
