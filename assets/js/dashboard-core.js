@@ -17,7 +17,7 @@ window.DB = (function () {
       text: g('--text-primary'), sub: g('--text-secondary'), tert: g('--text-tertiary'),
       border: g('--border'), card: g('--bg-card'), raised: g('--bg-raised'), bg: g('--bg'),
       accent: g('--accent'), muted: g('--muted-series'), hatch: g('--hatch'),
-      s: [g('--s1'), g('--s2'), g('--s3'), g('--s4')],
+      s: [g('--s1'), g('--s2'), g('--s3'), g('--s4'), g('--s5')],
       seq: [g('--seq-0'), g('--seq-1'), g('--seq-2'), g('--seq-3'), g('--seq-4')],
       pos: g('--positive'), neg: g('--negative')
     };

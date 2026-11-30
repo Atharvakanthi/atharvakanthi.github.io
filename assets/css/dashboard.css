@@ -7,7 +7,7 @@
      5. Full dataset (table, collapsed by default)
      6. Method and limits (one collapsed drawer)
    Categorical palette validated with the dataviz validate_palette.js script
-   (light vs #ffffff, dark vs #1d1a15): all checks pass. */
+   (light vs #ffffff, dark vs #1d1a15), all five slots: all checks pass. */
 
 :root,
 :root[data-theme="dark"] {
@@ -21,7 +21,7 @@
   --border-strong: #3d372c;
   --accent: #c98f2c;
   --accent-soft: rgba(201, 143, 44, 0.14);
-  --s1: #1fa8a3; --s2: #c98f2c; --s3: #8f84ec; --s4: #e06a4c;
+  --s1: #1fa8a3; --s2: #c98f2c; --s3: #8f84ec; --s4: #e06a4c; --s5: #5a9be8;
   --muted-series: #5a5448;
   --seq-0: #1f2a28; --seq-1: #1d4d4a; --seq-2: #18716c; --seq-3: #1b9690; --seq-4: #5cc4bd;
   --positive: #7fb069;
@@ -42,7 +42,7 @@
   --border-strong: #d3cab8;
   --accent: #96600a;
   --accent-soft: rgba(150, 96, 10, 0.1);
-  --s1: #008f80; --s2: #b37400; --s3: #5b4fc8; --s4: #c8462c;
+  --s1: #008f80; --s2: #b37400; --s3: #5b4fc8; --s4: #c8462c; --s5: #2f6fb3;
   --muted-series: #c9c1b1;
   --seq-0: #eef6f4; --seq-1: #bfe3dd; --seq-2: #7cc4ba; --seq-3: #2f9d90; --seq-4: #006f63;
   --positive: #3f7a2c;
@@ -256,6 +256,13 @@ button { font: inherit; color: inherit; }
 .stat { background: var(--bg-raised); border-radius: 10px; padding: 14px; }
 .stat b { display: block; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
 .stat span { font-size: 12.5px; color: var(--text-secondary); }
+
+/* Compact labelled rows: legends under segmented bars, per-market KPI rows */
+.cmp-rows { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.cmp-row { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13px; color: var(--text-secondary); }
+.cmp-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-row b { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cmp-row i { width: 10px; height: 10px; border-radius: 3px; }
 
 /* Segmented bar (part-to-whole, ≤6 parts) */
 .segbar { display: flex; height: 44px; border-radius: 8px; overflow: hidden; gap: 2px; margin: 8px 0 10px; }
