@@ -137,7 +137,7 @@
       A.animate(rest,{opacity:[0,1],translateY:[18,0],duration:800,delay:A.stagger(110,{start:650}),ease:'outCubic'});
     }
 
-    var cv=$('.hero canvas');if(!cv||reduce)return;
+    var cv=$('.hero canvas:not(#globe)');if(!cv||reduce)return;
     var ctx=cv.getContext('2d'),W,H,pts=[],mx=-999,my=-999,run=true,dpr=Math.min(devicePixelRatio||1,2);
     function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
       var n=Math.round(Math.min(90,W*H/14000));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.6+.6})}
