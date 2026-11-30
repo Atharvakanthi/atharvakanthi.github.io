@@ -298,7 +298,7 @@
       const v = f => KEYS.map(k => f(M[k]));
       document.getElementById('kpiPrimary').innerHTML =
         cmpTile('Videos', v(m => N(m.stats.videos)), c) + cmpTile('Channels', v(m => N(m.stats.channels)), c) +
-        cmpTile('Views recorded', v(m => m.stats.views + (m.stats.viewVideos < m.stats.videos ? '*' : '')), c) + cmpTile('Comments scored', v(m => N(m.stats.comments)), c);
+        cmpTile('Views recorded', v(m => m.stats.views + (m.stats.viewVideos / m.stats.videos < 0.995 ? '*' : '')), c) + cmpTile('Comments scored', v(m => N(m.stats.comments)), c);
       document.getElementById('kpiSecondary').innerHTML =
         cmpTile('Positive comments', v(m => m.sent.pos + '%'), c) + cmpTile('Views held by top 1% of videos', v(m => m.conc[0].share + '%'), c) +
         cmpTile('Real-estate share of videos', v(m => (catShare(m, 'Real estate') || 0) + '%'), c) + cmpTile('Shorts share', v(m => m.format ? m.format.shorts.pct + '%' : 'not collected'), c);
@@ -375,7 +375,7 @@
 
       const mb = document.getElementById('methodBody'); mb.textContent = '';
       mb.appendChild(DB.el('p', null, 'All three markets ran through the same pipeline: YouTube Data API discovery with English and Kannada queries, a landmark relevance filter, LLM classification into ten categories with low-confidence results flagged, and comment sentiment scored by an Indian-language model with a fallback cascade.'));
-      mb.appendChild(DB.el('p', null, '* Sakleshpur view totals cover only the ' + N(M.sakleshpur.stats.viewVideos) + ' videos with view data, so its reach is a lower bound. Pick a single market above to read its full method and limits.'));
+      if (KEYS.some(k => M[k].stats.viewVideos / M[k].stats.videos < 0.995)) { mb.appendChild(DB.el('p', null, '* Sakleshpur view totals cover only the ' + N(M.sakleshpur.stats.viewVideos) + ' videos with view data, so its reach is a lower bound. Pick a single market above to read its full method and limits.')); }
     }
 
     function render() {

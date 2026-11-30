@@ -135,11 +135,11 @@
   var HM = [
     { id: 'coorg', name: 'Coorg', v: [100, 100, 55, 20, 53], videos: '11,945', ch: '623', views: '327.2M', top: '80.2%', pos: '54.6%', re: '4.7%' },
     { id: 'chik', name: 'Chikmagalur', v: [67, 65, 61, 44, 51], videos: '7,948', ch: '648', views: '212.0M', top: '56.1%', pos: '60.8%', re: '4.5%' },
-    { id: 'sak', name: 'Sakleshpur', v: [60, 8, 58, 26, 100], videos: '7,107', ch: '429', views: '27.2M', top: '73.9%', pos: '58.0%', re: '8.8%' }];
+    { id: 'sak', name: 'Sakleshpur', v: [60, 8, 58, 26, 100], videos: '9,876', ch: '429', views: '27.2M', top: '73.9%', pos: '58.0%', re: '11.5%' }];
   var RD = {
     coorg: 'The largest market by every measure of scale, and the most top-heavy: one channel holds a fifth of all views, driven by a single dance clip. Real estate is a small share of content.',
     chik: 'Smaller than Coorg but the healthiest on attention: views are spread across more videos, and comments are the most positive of the three.',
-    sak: 'The smallest audience but the most commercial: nearly one video in eleven is about land or property. View data covers about half the videos, so reach is a lower bound.' };
+    sak: 'The smallest audience but the most commercial: about one video in nine is about land or property.' };
   function buildRadar() {
     if (!window.Radar || !$('#radar')) return;
     var pal = SITE.palette(), cols = [pal[1], pal[0], pal[2]];
