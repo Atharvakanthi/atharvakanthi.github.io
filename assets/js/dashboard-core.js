@@ -42,6 +42,23 @@ window.DashboardCore = (function () {
     });
   }
 
+  // Wires a button (by id) to collapse/expand every .chart-card / .table-card
+  // within a container (selector, default whole document) in one click.
+  // Button label flips between the two verbs automatically.
+  function initCollapseAllButton(btnId, containerSelector, labels) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    labels = labels || { collapse: 'Collapse all', expand: 'Expand all' };
+    btn.addEventListener('click', () => {
+      const scope = containerSelector ? document.querySelector(containerSelector) : document;
+      if (!scope) return;
+      const cards = scope.querySelectorAll('.chart-card, .table-card');
+      const anyExpanded = Array.from(cards).some(c => !c.classList.contains('collapsed'));
+      cards.forEach(c => c.classList.toggle('collapsed', anyExpanded));
+      btn.textContent = anyExpanded ? labels.expand : labels.collapse;
+    });
+  }
+
   function fmtNum(n) {
     if (n === null || n === undefined) return '—';
     return n.toLocaleString('en-US');
@@ -58,5 +75,5 @@ window.DashboardCore = (function () {
     return (n > 0 ? '+' : '') + n.toFixed(digits === undefined ? 1 : digits) + '%';
   }
 
-  return { isDark, themeColors, initThemeToggle, initCollapsibles, fmtNum, fmtCompact, fmtPct };
+  return { isDark, themeColors, initThemeToggle, initCollapsibles, initCollapseAllButton, fmtNum, fmtCompact, fmtPct };
 })();

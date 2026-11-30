@@ -47,7 +47,7 @@
   <div class="map-section">
     <div id="map"></div>
     <div class="map-caption">
-      <strong id="mapAreaCount">—</strong> areas shown · circle size = transaction count · map labels in English (CARTO basemap)
+      <strong id="mapAreaCount">—</strong> areas shown · circle size = transaction count · switch basemap layer top-right
       <div class="map-legend"><span class="legend-dot" style="background:#4a8b8b"></span> Lower median price <span class="legend-dot" style="background:#c9a667; margin-left:8px"></span> Higher median price</div>
     </div>
   </div>
@@ -92,17 +92,58 @@
     </div>
   </div>
 
-  <div class="chart-row">
+  <div class="section-head">
+    <h2>Trends over time</h2>
+    <button class="collapse-all-btn" id="collapseAllBtn" type="button">Collapse all</button>
+  </div>
+  <div class="chart-grid">
     <div class="chart-card" id="cardMonthly">
       <div class="card-head">
-        <h3>Monthly transaction volume &amp; value</h3>
+        <h3>Monthly transaction volume &amp; price</h3>
         <button class="collapse-toggle" aria-label="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
       </div>
       <div class="collapse-body"><div>
-        <div class="chart-note">Bars = transaction count (left axis) · line = median price (right axis), both computed per month directly.</div>
+        <div class="chart-note">Bars = transaction count (left axis) · line = median price (right axis). Drag the slider below to zoom a date range.</div>
         <div id="monthlyChart" class="echart"></div>
       </div></div>
     </div>
+    <div class="chart-card" id="cardPpsm">
+      <div class="card-head">
+        <h3>Median AED/sqm trend</h3>
+        <button class="collapse-toggle" aria-label="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div class="collapse-body"><div>
+        <div class="chart-note">Median price per square metre, computed per month for the selected filters.</div>
+        <div id="ppsmChart" class="echart"></div>
+      </div></div>
+    </div>
+    <div class="chart-card" id="cardValueTrend">
+      <div class="card-head">
+        <h3>Monthly total transaction value</h3>
+        <button class="collapse-toggle" aria-label="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div class="collapse-body"><div>
+        <div class="chart-note">Sum of transaction value per month — can diverge from volume when deal sizes shift.</div>
+        <div id="valueTrendChart" class="echart"></div>
+      </div></div>
+    </div>
+    <div class="chart-card" id="cardOffplan">
+      <div class="card-head">
+        <h3>Off-plan vs. ready, month by month</h3>
+        <button class="collapse-toggle" aria-label="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div class="collapse-body"><div>
+        <div class="chart-note">Share of monthly transaction count that was off-plan vs. ready, for the selected property type.</div>
+        <div id="offplanChart" class="echart"></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>Composition</h2>
+    <span class="section-note">How the selected slice breaks down by type and bedroom count</span>
+  </div>
+  <div class="chart-grid">
     <div class="chart-card" id="cardBedroom">
       <div class="card-head">
         <h3>By bedroom count</h3>
@@ -113,17 +154,81 @@
         <div id="bedroomChart" class="echart"></div>
       </div></div>
     </div>
-  </div>
-
-  <div class="chart-row full">
-    <div class="chart-card" id="cardOffplan">
+    <div class="chart-card" id="cardTypeMix">
       <div class="card-head">
-        <h3>Off-plan vs. ready, month by month</h3>
+        <h3>Property type mix over time</h3>
         <button class="collapse-toggle" aria-label="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
       </div>
       <div class="collapse-body"><div>
-        <div class="chart-note">Share of monthly transaction count that was off-plan vs. ready, for the selected property type.</div>
-        <div id="offplanChart" class="echart" style="height:240px"></div>
+        <div class="chart-note">Share of each month's transactions by Unit / Building / Land — unaffected by the filters above, so the mix is always visible.</div>
+        <div id="typeMixChart" class="echart"></div>
+      </div></div>
+    </div>
+    <div class="chart-card" id="cardMedianByType">
+      <div class="card-head">
+        <h3>Median price by property type</h3>
+        <button class="collapse-toggle" aria-label="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div class="collapse-body"><div>
+        <div class="chart-note">All transactions, split by type — unaffected by the filters above so the three types stay comparable.</div>
+        <div id="medianByTypeChart" class="echart"></div>
+      </div></div>
+    </div>
+    <div class="chart-card" id="cardOffplanMedian">
+      <div class="card-head">
+        <h3>Off-plan vs. ready median price</h3>
+        <button class="collapse-toggle" aria-label="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div class="collapse-body"><div>
+        <div class="chart-note">Median price for off-plan vs. ready stock, for the selected property type.</div>
+        <div id="offplanMedianChart" class="echart"></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>Geography</h2>
+    <span class="section-note">Where the activity and the price premium concentrate</span>
+  </div>
+  <div class="chart-grid">
+    <div class="chart-card" id="cardTopVolume">
+      <div class="card-head">
+        <h3>Top 15 areas by transaction volume</h3>
+        <button class="collapse-toggle" aria-label="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div class="collapse-body"><div>
+        <div class="chart-note">Highest transaction counts in the selected slice.</div>
+        <div id="topVolumeChart" class="echart"></div>
+      </div></div>
+    </div>
+    <div class="chart-card" id="cardTopPrice">
+      <div class="card-head">
+        <h3>Top 15 areas by median price</h3>
+        <button class="collapse-toggle" aria-label="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div class="collapse-body"><div>
+        <div class="chart-note">Restricted to areas with at least 50 transactions, so the ranking isn't noise from tiny samples.</div>
+        <div id="topPriceChart" class="echart"></div>
+      </div></div>
+    </div>
+    <div class="chart-card" id="cardValueShare">
+      <div class="card-head">
+        <h3>Transaction value share</h3>
+        <button class="collapse-toggle" aria-label="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div class="collapse-body"><div>
+        <div class="chart-note">Top 10 areas by total AED value, with the remaining areas grouped as "Other".</div>
+        <div id="valueShareChart" class="echart"></div>
+      </div></div>
+    </div>
+    <div class="chart-card" id="cardScatter">
+      <div class="card-head">
+        <h3>Price/sqm vs. transaction volume</h3>
+        <button class="collapse-toggle" aria-label="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div class="collapse-body"><div>
+        <div class="chart-note">Each point is one area with 20+ transactions — shows whether busier areas command a price premium or a discount.</div>
+        <div id="scatterChart" class="echart"></div>
       </div></div>
     </div>
   </div>
@@ -169,12 +274,12 @@ const { isDark, themeColors, fmtNum, fmtCompact, fmtPct } = DashboardCore;
 
 // ---------- Theme ----------
 DashboardCore.initThemeToggle(() => {
-  updateMapTiles();
   reRenderCharts();
 });
 
 // ---------- Collapsible cards ----------
 DashboardCore.initCollapsibles();
+DashboardCore.initCollapseAllButton('collapseAllBtn', '.wrap');
 
 // ---------- Filters ----------
 function renderFilterPills() {
@@ -199,26 +304,37 @@ function renderFilterPills() {
 }
 
 // ---------- Map ----------
-let map, markersLayer, tileLayer;
-const TILES = {
-  dark: { url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', sub: 'abcd' },
-  light: { url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', sub: 'abcd' }
-};
-const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+// Esri's ArcGIS REST tile services — free, keyless, English-labelled worldwide.
+// (CARTO's basemaps now require a signup API key for use outside their own
+// platform, so they're not usable here; Esri's legacy tile endpoints have no
+// such requirement.)
+let map, markersLayer;
+const ESRI_ATTR = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a>';
+
+function esriLayer(service, maxZoom) {
+  return L.tileLayer(
+    `https://server.arcgisonline.com/ArcGIS/rest/services/${service}/MapServer/tile/{z}/{y}/{x}`,
+    { attribution: ESRI_ATTR, maxZoom: maxZoom || 19 }
+  );
+}
 
 function initMap() {
   map = L.map('map', { scrollWheelZoom: false }).setView([25.13, 55.28], 10.3);
-  const t = isDark() ? TILES.dark : TILES.light;
-  tileLayer = L.tileLayer(t.url, { attribution: TILE_ATTR, subdomains: t.sub, maxZoom: 19 }).addTo(map);
-  markersLayer = L.layerGroup().addTo(map);
-}
 
-function updateMapTiles() {
-  if (!map) return;
-  const t = isDark() ? TILES.dark : TILES.light;
-  map.removeLayer(tileLayer);
-  tileLayer = L.tileLayer(t.url, { attribution: TILE_ATTR, subdomains: t.sub, maxZoom: 19 }).addTo(map);
-  tileLayer.bringToBack();
+  const streetLayer = esriLayer('World_Street_Map').addTo(map);
+  const satelliteLayer = esriLayer('World_Imagery');
+  const topoLayer = esriLayer('World_Topo_Map');
+
+  // collapsed: false — the vendored Leaflet build has no icon sprite for the
+  // collapsed toggle button, and showing the list outright also surfaces the
+  // layer choice immediately rather than hiding it behind an icon.
+  L.control.layers(
+    { 'Street': streetLayer, 'Satellite': satelliteLayer, 'Topographic': topoLayer },
+    null,
+    { position: 'topright', collapsed: false }
+  ).addTo(map);
+
+  markersLayer = L.layerGroup().addTo(map);
 }
 
 function colorForPrice(ppsm, minP, maxP) {
@@ -256,7 +372,15 @@ function renderMap(rows) {
 }
 
 // ---------- Charts (ECharts) ----------
-let monthlyChart, bedroomChart, offplanChart;
+let monthlyChart, ppsmChart, valueTrendChart, offplanChart,
+    bedroomChart, typeMixChart, medianByTypeChart, offplanMedianChart,
+    topVolumeChart, topPriceChart, valueShareChart, scatterChart;
+
+const ALL_CHARTS = () => [
+  monthlyChart, ppsmChart, valueTrendChart, offplanChart,
+  bedroomChart, typeMixChart, medianByTypeChart, offplanMedianChart,
+  topVolumeChart, topPriceChart, valueShareChart, scatterChart
+];
 
 function baseOption(c) {
   return {
@@ -271,28 +395,46 @@ function baseOption(c) {
   };
 }
 
+// A time-series slider ("the transaction breakdown" date range) for charts
+// plotted against months — drag the handles or scroll to zoom a range.
+function zoomOption(c) {
+  return [
+    { type: 'slider', height: 14, bottom: 4, borderColor: c.border, fillerColor: 'rgba(201,166,103,0.15)', handleStyle: { color: c.gold }, textStyle: { color: c.tert, fontSize: 10 }, dataBackground: { lineStyle: { color: c.border }, areaStyle: { color: c.border } } },
+    { type: 'inside' }
+  ];
+}
+
 function initCharts() {
   monthlyChart = echarts.init(document.getElementById('monthlyChart'), null, { renderer: 'svg' });
-  bedroomChart = echarts.init(document.getElementById('bedroomChart'), null, { renderer: 'svg' });
+  ppsmChart = echarts.init(document.getElementById('ppsmChart'), null, { renderer: 'svg' });
+  valueTrendChart = echarts.init(document.getElementById('valueTrendChart'), null, { renderer: 'svg' });
   offplanChart = echarts.init(document.getElementById('offplanChart'), null, { renderer: 'svg' });
-  window.addEventListener('resize', () => {
-    monthlyChart.resize(); bedroomChart.resize(); offplanChart.resize();
-  });
+  bedroomChart = echarts.init(document.getElementById('bedroomChart'), null, { renderer: 'svg' });
+  typeMixChart = echarts.init(document.getElementById('typeMixChart'), null, { renderer: 'svg' });
+  medianByTypeChart = echarts.init(document.getElementById('medianByTypeChart'), null, { renderer: 'svg' });
+  offplanMedianChart = echarts.init(document.getElementById('offplanMedianChart'), null, { renderer: 'svg' });
+  topVolumeChart = echarts.init(document.getElementById('topVolumeChart'), null, { renderer: 'svg' });
+  topPriceChart = echarts.init(document.getElementById('topPriceChart'), null, { renderer: 'svg' });
+  valueShareChart = echarts.init(document.getElementById('valueShareChart'), null, { renderer: 'svg' });
+  scatterChart = echarts.init(document.getElementById('scatterChart'), null, { renderer: 'svg' });
+  window.addEventListener('resize', () => ALL_CHARTS().forEach(ch => ch.resize()));
 }
 
 function reRenderCharts() {
   if (!DATA.monthly[currentKey()]) return;
-  renderCharts(DATA.monthly[currentKey()]);
+  renderCharts(DATA.monthly[currentKey()], DATA.area_rollup[currentKey()]);
 }
 
-function renderCharts(monthly) {
+function renderCharts(monthly, areaRollup) {
   const c = themeColors();
   const months = monthly.map(m => m.month);
 
+  // --- Trends over time ---
   monthlyChart.setOption({
     ...baseOption(c),
     legend: { data: ['Transactions', 'Median price (AED)'], top: 0, textStyle: { color: c.sub, fontSize: 11 } },
-    grid: { ...baseOption(c).grid, top: 36 },
+    grid: { ...baseOption(c).grid, top: 36, bottom: 54 },
+    dataZoom: zoomOption(c),
     xAxis: { type: 'category', data: months, axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.tert } },
     yAxis: [
       { type: 'value', name: 'Transactions', nameTextStyle: { color: c.tert }, axisLabel: { color: c.tert }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
@@ -304,13 +446,22 @@ function renderCharts(monthly) {
     ]
   }, true);
 
-  const bd = DATA.bedroom_breakdown.filter(b => b.label !== 'Unknown').slice(0, 8);
-  bedroomChart.setOption({
+  ppsmChart.setOption({
     ...baseOption(c),
-    grid: { ...baseOption(c).grid, left: 90 },
-    xAxis: { type: 'value', axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.tert }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
-    yAxis: { type: 'category', data: bd.map(b => b.label).reverse(), axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.sub } },
-    series: [{ type: 'bar', data: bd.map(b => b.n).reverse(), itemStyle: { color: c.gold, borderRadius: [0, 3, 3, 0] }, barMaxWidth: 18 }]
+    grid: { ...baseOption(c).grid, top: 20, bottom: 50 },
+    dataZoom: zoomOption(c),
+    xAxis: { type: 'category', data: months, axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.tert } },
+    yAxis: { type: 'value', axisLabel: { color: c.tert, formatter: v => fmtCompact(v) }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
+    series: [{ type: 'line', data: monthly.map(m => m.median_ppsm), itemStyle: { color: c.teal }, lineStyle: { color: c.teal, width: 2 }, areaStyle: { color: c.teal, opacity: 0.12 }, smooth: 0.25, symbolSize: 6 }]
+  }, true);
+
+  valueTrendChart.setOption({
+    ...baseOption(c),
+    grid: { ...baseOption(c).grid, top: 20, bottom: 50 },
+    dataZoom: zoomOption(c),
+    xAxis: { type: 'category', data: months, axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.tert } },
+    yAxis: { type: 'value', axisLabel: { color: c.tert, formatter: v => fmtCompact(v) }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
+    series: [{ type: 'bar', data: monthly.map(m => m.total_value), itemStyle: { color: c.gold, borderRadius: [3, 3, 0, 0] }, barMaxWidth: 28 }]
   }, true);
 
   const offRows = DATA.monthly[state.propType + '|Off-Plan'] || [];
@@ -320,13 +471,114 @@ function renderCharts(monthly) {
   offplanChart.setOption({
     ...baseOption(c),
     legend: { data: ['Off-Plan', 'Ready'], top: 0, textStyle: { color: c.sub, fontSize: 11 } },
-    grid: { ...baseOption(c).grid, top: 36 },
+    grid: { ...baseOption(c).grid, top: 36, bottom: 54 },
+    dataZoom: zoomOption(c),
     xAxis: { type: 'category', data: months, axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.tert } },
     yAxis: { type: 'value', axisLabel: { color: c.tert }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
     series: [
       { name: 'Off-Plan', type: 'bar', stack: 'total', data: months.map(m => offMap[m] || 0), itemStyle: { color: c.gold } },
       { name: 'Ready', type: 'bar', stack: 'total', data: months.map(m => readyMap[m] || 0), itemStyle: { color: c.teal } }
     ]
+  }, true);
+
+  // --- Composition ---
+  const bd = DATA.bedroom_breakdown.filter(b => b.label !== 'Unknown').slice(0, 8);
+  bedroomChart.setOption({
+    ...baseOption(c),
+    grid: { ...baseOption(c).grid, left: 90 },
+    xAxis: { type: 'value', axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.tert }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
+    yAxis: { type: 'category', data: bd.map(b => b.label).reverse(), axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.sub } },
+    series: [{ type: 'bar', data: bd.map(b => b.n).reverse(), itemStyle: { color: c.gold, borderRadius: [0, 3, 3, 0] }, barMaxWidth: 18 }]
+  }, true);
+
+  const typeRows = { Unit: DATA.monthly['Unit|All'] || [], Building: DATA.monthly['Building|All'] || [], Land: DATA.monthly['Land|All'] || [] };
+  const allMonths = (DATA.monthly['All|All'] || []).map(m => m.month);
+  const typeMaps = Object.fromEntries(Object.entries(typeRows).map(([k, v]) => [k, Object.fromEntries(v.map(m => [m.month, m.n]))]));
+  const typeTotals = allMonths.map(mo => ['Unit', 'Building', 'Land'].reduce((s, t) => s + (typeMaps[t][mo] || 0), 0));
+  typeMixChart.setOption({
+    ...baseOption(c),
+    legend: { data: ['Unit', 'Building', 'Land'], top: 0, textStyle: { color: c.sub, fontSize: 11 } },
+    grid: { ...baseOption(c).grid, top: 36 },
+    xAxis: { type: 'category', data: allMonths, axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.tert } },
+    yAxis: { type: 'value', max: 100, axisLabel: { color: c.tert, formatter: '{value}%' }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
+    series: ['Unit', 'Building', 'Land'].map((t, i) => ({
+      name: t, type: 'line', stack: 'pct', areaStyle: { opacity: 0.7 },
+      itemStyle: { color: [c.gold, c.teal, c.sub][i] }, lineStyle: { width: 1 }, symbol: 'none',
+      data: allMonths.map((mo, idx) => typeTotals[idx] ? +(100 * (typeMaps[t][mo] || 0) / typeTotals[idx]).toFixed(1) : 0)
+    }))
+  }, true);
+
+  const typeKpis = ['Unit', 'Building', 'Land'].map(t => DATA.kpis[t + '|All']);
+  medianByTypeChart.setOption({
+    ...baseOption(c),
+    grid: { ...baseOption(c).grid, left: 90 },
+    xAxis: { type: 'value', axisLabel: { color: c.tert, formatter: v => fmtCompact(v) }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
+    yAxis: { type: 'category', data: ['Land', 'Building', 'Unit'], axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.sub } },
+    series: [{ type: 'bar', data: [typeKpis[2]?.median_value || 0, typeKpis[1]?.median_value || 0, typeKpis[0]?.median_value || 0], itemStyle: { color: c.teal, borderRadius: [0, 3, 3, 0] }, barMaxWidth: 22 }]
+  }, true);
+
+  const offK = DATA.kpis[state.propType + '|Off-Plan'];
+  const readyK = DATA.kpis[state.propType + '|Ready'];
+  offplanMedianChart.setOption({
+    ...baseOption(c),
+    grid: { ...baseOption(c).grid, left: 90 },
+    xAxis: { type: 'value', axisLabel: { color: c.tert, formatter: v => fmtCompact(v) }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
+    yAxis: { type: 'category', data: ['Ready', 'Off-Plan'], axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.sub } },
+    series: [{ type: 'bar', data: [readyK?.median_value || 0, offK?.median_value || 0], itemStyle: { color: c.gold, borderRadius: [0, 3, 3, 0] }, barMaxWidth: 22 }]
+  }, true);
+
+  // --- Geography ---
+  const byVolume = [...areaRollup].sort((a, b) => b.n - a.n).slice(0, 15).reverse();
+  topVolumeChart.setOption({
+    ...baseOption(c),
+    grid: { ...baseOption(c).grid, left: 130 },
+    xAxis: { type: 'value', axisLabel: { color: c.tert }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
+    yAxis: { type: 'category', data: byVolume.map(r => r.area), axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.sub, fontSize: 10 } },
+    series: [{ type: 'bar', data: byVolume.map(r => r.n), itemStyle: { color: c.teal, borderRadius: [0, 3, 3, 0] }, barMaxWidth: 14 }]
+  }, true);
+
+  const reliableAreas = areaRollup.filter(r => r.n >= 50);
+  const byPrice = [...reliableAreas].sort((a, b) => b.median_value - a.median_value).slice(0, 15).reverse();
+  topPriceChart.setOption({
+    ...baseOption(c),
+    grid: { ...baseOption(c).grid, left: 130 },
+    xAxis: { type: 'value', axisLabel: { color: c.tert, formatter: v => fmtCompact(v) }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
+    yAxis: { type: 'category', data: byPrice.map(r => r.area), axisLine: { lineStyle: { color: c.border } }, axisLabel: { color: c.sub, fontSize: 10 } },
+    series: [{ type: 'bar', data: byPrice.map(r => r.median_value), itemStyle: { color: c.gold, borderRadius: [0, 3, 3, 0] }, barMaxWidth: 14 }]
+  }, true);
+
+  const byValue = [...areaRollup].sort((a, b) => b.total_value - a.total_value);
+  const top10 = byValue.slice(0, 10);
+  const otherValue = byValue.slice(10).reduce((s, r) => s + r.total_value, 0);
+  const pieData = top10.map(r => ({ name: r.area, value: r.total_value }));
+  if (otherValue > 0) pieData.push({ name: 'Other areas', value: otherValue });
+  valueShareChart.setOption({
+    backgroundColor: 'transparent',
+    textStyle: { color: c.sub, fontFamily: "'IBM Plex Sans', sans-serif", fontSize: 11 },
+    tooltip: { trigger: 'item', backgroundColor: c.card, borderColor: c.border, textStyle: { color: c.text }, formatter: p => `${p.name}<br>AED ${fmtCompact(p.value)} (${p.percent}%)` },
+    legend: {
+      orient: 'vertical', right: 4, top: 'middle', type: 'scroll', height: 220,
+      itemWidth: 9, itemHeight: 9, itemGap: 6, textStyle: { color: c.sub, fontSize: 10 },
+      pageIconColor: c.gold, pageTextStyle: { color: c.tert, fontSize: 9 }
+    },
+    series: [{
+      type: 'pie', radius: ['45%', '75%'], center: ['30%', '50%'], avoidLabelOverlap: true,
+      label: { show: false },
+      labelLine: { show: false },
+      itemStyle: { borderColor: c.card, borderWidth: 2 },
+      data: pieData,
+      color: [c.gold, c.teal, '#b08a4e', '#5fa3a3', '#8a7550', '#4a7d7d', '#c9a667', '#4a8b8b', '#9c8358', '#3d7373', c.sub]
+    }]
+  }, true);
+
+  const scatterRows = areaRollup.filter(r => r.n >= 20 && r.median_ppsm);
+  scatterChart.setOption({
+    ...baseOption(c),
+    grid: { ...baseOption(c).grid, left: 60 },
+    tooltip: { trigger: 'item', backgroundColor: c.card, borderColor: c.border, textStyle: { color: c.text }, formatter: p => `<b>${p.data[2]}</b><br>${fmtNum(p.data[0])} transactions<br>AED ${fmtNum(p.data[1])}/sqm` },
+    xAxis: { type: 'value', name: 'Transactions', nameTextStyle: { color: c.tert }, axisLabel: { color: c.tert }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
+    yAxis: { type: 'value', name: 'AED/sqm', nameTextStyle: { color: c.tert }, axisLabel: { color: c.tert, formatter: v => fmtCompact(v) }, splitLine: { lineStyle: { color: c.border, opacity: 0.5 } } },
+    series: [{ type: 'scatter', symbolSize: 8, itemStyle: { color: c.gold, opacity: 0.75 }, data: scatterRows.map(r => [r.n, r.median_ppsm, r.area]) }]
   }, true);
 }
 
@@ -435,7 +687,7 @@ function render() {
   const areaRollup = DATA.area_rollup[key];
 
   renderKPIs(kpis, key, monthly, areaRollup);
-  renderCharts(monthly);
+  renderCharts(monthly, areaRollup);
   renderMap(areaRollup);
   renderTable(areaRollup);
 }

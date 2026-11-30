@@ -292,6 +292,38 @@
   .kpi-sub.pos { color: var(--positive); }
   .kpi-sub.neg { color: var(--negative); }
 
+  /* ---------- Section headers (groups of charts: Trends / Composition / Geography) ---------- */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 28px 0 12px;
+  }
+  .section-head h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0;
+  }
+  .section-head .section-note { font-size: 12.5px; color: var(--text-tertiary); }
+  .collapse-all-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    cursor: pointer;
+    transition: border-color .15s ease-out, color .15s ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .collapse-all-btn:hover { border-color: var(--accent-gold); color: var(--text-primary); }
+  }
+  .collapse-all-btn:active { transform: scale(0.97); }
+
   /* ---------- Charts ---------- */
   .chart-row {
     display: flex;
@@ -302,6 +334,14 @@
   .chart-row .chart-card { flex: 1.3 1 0; }
   .chart-row .chart-card + .chart-card { flex: 1 1 0; }
   .chart-row.full .chart-card { flex: 1 1 0; }
+  .chart-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .chart-grid .chart-card { flex: 1 1 380px; }
+  .chart-grid .echart { height: 240px; }
   .chart-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -391,10 +431,25 @@
     color: var(--text-primary) !important;
     border-color: var(--border) !important;
   }
+  .leaflet-control-layers {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12.5px;
+  }
+  .leaflet-control-layers-toggle {
+    filter: var(--map-toggle-filter, none);
+  }
+  :root[data-theme="dark"] .leaflet-control-layers-toggle { filter: invert(1) brightness(1.3); }
+  .leaflet-control-layers-separator { border-color: var(--border) !important; }
 
   @media (max-width: 900px) {
     .kpi-row { grid-template-columns: repeat(2, 1fr); }
     .chart-row { flex-direction: column; }
+    .chart-grid .chart-card { flex-basis: 100%; }
     .wrap { padding: 0 18px 40px; }
     .sitebar { padding: 12px 18px; }
+    .section-head { margin-top: 22px; }
   }
