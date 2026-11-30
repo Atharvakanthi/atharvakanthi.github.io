@@ -192,7 +192,15 @@ window.DB = (function () {
         if (!e.isIntersecting) return;
         links.forEach(a => a.classList.remove('on'));
         const a = map.get(e.target.id);
-        if (a) { a.classList.add('on'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+        if (a) {
+          a.classList.add('on');
+          // move only the tab strip sideways; scrollIntoView would also scroll the page and fight the user's scrolling
+          const box = a.parentElement && a.closest('.tabs');
+          if (box && box.scrollWidth > box.clientWidth) {
+            const left = a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2;
+            box.scrollTo ? box.scrollTo({ left: left, behavior: 'auto' }) : (box.scrollLeft = left);
+          }
+        }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
@@ -215,6 +223,9 @@ window.DB = (function () {
     o = Object.assign({ ratio: 0.55, min: 230, max: 440 }, o || {});
     const node = document.getElementById(id);
     const inst = echarts.init(node, null, { renderer: 'svg' });
+    // ECharts calls preventDefault on every wheel event over a chart, which freezes page scrolling under the cursor.
+    // Let plain wheel and touchpad scrolling reach the page; Ctrl+wheel still goes to the chart.
+    node.addEventListener('wheel', e => { if (!e.ctrlKey) e.stopPropagation(); }, { capture: true, passive: true });
     let lastW = 0;
     const fit = () => {
       const w = node.clientWidth;
@@ -273,7 +284,7 @@ window.DB = (function () {
   }, extra || {});
   const legend = (c, extra) => Object.assign({ top: 0, left: 0, icon: 'roundRect', itemWidth: 10, itemHeight: 10, textStyle: { color: c.sub, fontSize: 12 } }, extra || {});
   const zoom = c => [
-    { type: 'inside', zoomOnMouseWheel: false, moveOnMouseMove: true },
+    { type: 'inside', zoomOnMouseWheel: 'ctrl', moveOnMouseWheel: false, moveOnMouseMove: true },
     { type: 'slider', height: 16, bottom: 4, borderColor: c.border, fillerColor: c.raised, backgroundColor: 'transparent',
       dataBackground: { lineStyle: { color: c.border }, areaStyle: { color: c.border, opacity: .4 } },
       selectedDataBackground: { lineStyle: { color: c.s[0] }, areaStyle: { color: c.s[0], opacity: .2 } },
