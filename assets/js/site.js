@@ -9,7 +9,7 @@
   /* ---------- Theme ---------- */
   function cssv(n){return getComputedStyle(root).getPropertyValue(n).trim()}
   function setTheme(t){
-    root.setAttribute('data-theme',t);
+    root.setAttribute('data-theme',t);var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=t==='light'?'#FAF9F6':'#111316';
     try{localStorage.setItem('theme',t)}catch(e){}
     document.dispatchEvent(new CustomEvent('themechange',{detail:t}));
   }
