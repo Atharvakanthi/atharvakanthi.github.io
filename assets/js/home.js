@@ -173,4 +173,27 @@
   }
   wire('.filt button', 'data-f', 'k');
   wire('.mfilt button', 'data-m', 'm');
+
+  /* ---------- radar: hill markets ---------- */
+  var HM = [
+    { id: 'coorg', name: 'Coorg', v: [100, 100, 55, 20, 53], videos: '11,945', ch: '623', views: '327.2M', top: '80.2%', pos: '54.6%', re: '4.7%' },
+    { id: 'chik', name: 'Chikmagalur', v: [67, 65, 61, 44, 51], videos: '7,948', ch: '648', views: '212.0M', top: '56.1%', pos: '60.8%', re: '4.5%' },
+    { id: 'sak', name: 'Sakleshpur', v: [60, 8, 58, 26, 100], videos: '7,107', ch: '429', views: '27.2M', top: '73.9%', pos: '58.0%', re: '8.8%' }];
+  var RD = {
+    coorg: 'The largest market by every measure of scale, and the most top-heavy: one channel holds a fifth of all views, driven by a single dance clip. Real estate is a small share of content.',
+    chik: 'Smaller than Coorg but the healthiest on attention: views are spread across more videos, and comments are the most positive of the three.',
+    sak: 'The smallest audience but the most commercial: nearly one video in eleven is about land or property. View data covers about half the videos, so reach is a lower bound.' };
+  function buildRadar() {
+    if (!window.Radar || !$('#radar')) return;
+    var pal = SITE.palette(), cols = [pal[1], pal[0], pal[2]];
+    var S = HM.map(function (h, i) {
+      return { id: h.id, name: h.name, color: cols[i], values: h.v, title: h.name, sub: 'Hill market, YouTube content analysis',
+        kv: [[h.videos, 'Videos tracked'], [h.views, 'Views recorded'], [h.top, 'Views held by top 1% of videos'], [h.pos, 'Comments that are positive'], [h.re, 'Videos about real estate'], [h.ch, 'Channels']], read: RD[h.id] };
+    });
+    var intro = '<div class="eyebrow">Hill markets</div><h3>Pick a market</h3><div class="sub">Coorg, Chikmagalur and Sakleshpur</div><p class="read">Each shape is a market scored 0 to 100 on five lenses. A wide, even shape means scale, reach and sentiment all hold up. A spike means one lens carries the market.</p>';
+    $('#radar').innerHTML = '';
+    Radar({ el: $('#radar'), panel: $('#ov'), label: 'Hill markets radar chart', axes: ['Content scale', 'Audience reach', 'Positive sentiment', 'Attention spread', 'Real-estate intent'], series: S, kicker: 'Hill markets', intro: intro });
+  }
+  buildRadar();
+  if (window.SITE) { var rt; SITE.onTheme(function () { clearTimeout(rt); rt = setTimeout(buildRadar, 60); }); }
 })();
