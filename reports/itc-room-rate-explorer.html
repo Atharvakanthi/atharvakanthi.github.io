@@ -20,17 +20,39 @@ td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;font-va
 @media(max-width:900px){th,td{padding:6px 6px;font-size:12px}.card{min-width:0}.ctl{grid-template-columns:1fr;position:static}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.page{padding:16px 14px}}
 @media print{.ctl,.noprint{display:none}body{background:#fff}.page{padding:0}}
 </style>
-<style id="pf-wrap">
-html.pf-dk{filter:invert(.92) hue-rotate(180deg);background:#fff}
-html.pf-dk img,html.pf-dk video,html.pf-dk .leaflet-container,html.pf-dk .pf-keep{filter:invert(1) hue-rotate(180deg)}
-html{overflow-x:hidden}
-.pf-bar{position:fixed;right:16px;bottom:16px;z-index:99999;display:flex;gap:8px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif}
-.pf-bar a,.pf-bar button{all:unset;cursor:pointer;box-sizing:border-box;padding:10px 16px;border-radius:999px;background:#10151f;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25);font:inherit}
-.pf-bar a:hover,.pf-bar button:hover{background:#26324a}
-.pf-bar a:focus-visible,.pf-bar button:focus-visible{outline:2px solid #6aa5ff;outline-offset:2px}
-html.pf-dk .pf-bar{filter:invert(1) hue-rotate(180deg)}
-@media print{.pf-bar{display:none}}
-</style></head><body>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script><style id="pf-theme">
+/* Site chrome and a real dark theme (replaces the old whole-page colour inversion).
+   Chart colours are SVG presentation attributes, so CSS attribute selectors restyle them. */
+.pfx{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 30px 0;font:500 13px/1 'Quicksand',sans-serif}
+.pfx a{color:var(--muted);text-decoration:none;display:inline-flex;gap:6px;align-items:center}.pfx a:hover{color:var(--ink)}
+.pfx button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.pfx svg{width:16px;height:16px}.pfx .sun{display:none}html[data-theme=dark] .pfx .sun{display:block}html[data-theme=dark] .pfx .moon{display:none}
+.page{margin-top:10px;border-radius:14px}
+html[data-theme=dark]{color-scheme:dark;--ink:#ede6d8;--muted:#a59d8c;--bg:#15130f;--line:#2e2a22;--accent:#a596d6;--gold:#d9a95a;--warn:#e0a54a}
+html[data-theme=dark] body{background:var(--bg)}
+html[data-theme=dark] .page,html[data-theme=dark] .ctl{background:#1d1a15}
+html[data-theme=dark] select,html[data-theme=dark] input[type=text]{background:#24201a;color:var(--ink);border-color:#3d372c}
+html[data-theme=dark] button{background:transparent}html[data-theme=dark] button.pri{background:var(--accent);color:#15130f}
+html[data-theme=dark] .box{background:#24201a}html[data-theme=dark] .box.warn{background:#2a2318}
+html[data-theme=dark] td.nr{background:#211e18;color:#7d7565}html[data-theme=dark] th,html[data-theme=dark] tr.tot td{background:#24201a}
+html[data-theme=dark] [stroke="#E6E6EA"]{stroke:#2e2a22}
+html[data-theme=dark] [fill="#717182"],html[data-theme=dark] [fill="#9a9aa8"]{fill:#a59d8c}
+html[data-theme=dark] [fill="#333"],html[data-theme=dark] [fill="#0A0A0A"]{fill:#ede6d8}
+html[data-theme=dark] [stroke="#6B5B85"]{stroke:#a596d6}html[data-theme=dark] [fill="#6B5B85"]{fill:#a596d6}
+html[data-theme=dark] [stroke="#2F7D6D"]{stroke:#3fb39a}html[data-theme=dark] [fill="#2F7D6D"]{fill:#3fb39a}
+html[data-theme=dark] [stroke="#3E6FA3"]{stroke:#6a9fe0}html[data-theme=dark] [fill="#3E6FA3"]{fill:#6a9fe0}
+html[data-theme=dark] [stroke="#B4532A"]{stroke:#e07a5f}html[data-theme=dark] [fill="#B4532A"]{fill:#e07a5f}
+html[data-theme=dark] [fill="#B9AFC9"]{fill:#6f6590}
+html[data-theme=dark] svg text:not([fill]){fill:#ede6d8}
+html[data-theme=dark] [style*="background:#6B5B85"]{background:#a596d6!important}html[data-theme=dark] [style*="color:#6B5B85"]{color:#a596d6!important}
+html[data-theme=dark] [style*="background:#C08A2E"]{background:#d9a95a!important}html[data-theme=dark] [style*="color:#C08A2E"]{color:#d9a95a!important}
+html[data-theme=dark] [style*="background:#2F7D6D"]{background:#3fb39a!important}html[data-theme=dark] [style*="color:#2F7D6D"]{color:#3fb39a!important}
+html[data-theme=dark] [style*="background:#3E6FA3"]{background:#6a9fe0!important}html[data-theme=dark] [style*="color:#3E6FA3"]{color:#6a9fe0!important}
+html[data-theme=dark] [style*="background:#B4532A"]{background:#e07a5f!important}html[data-theme=dark] [style*="color:#B4532A"]{color:#e07a5f!important}
+html[data-theme=dark] [fill="#C08A2E"]{fill:#d9a95a}html[data-theme=dark] [stroke="#C08A2E"]{stroke:#d9a95a}
+@media(max-width:900px){.pfx{padding:12px 14px 0}}
+@media print{.pfx{display:none}}
+</style></head><body><div class="pfx"><a href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to portfolio</a><button type="button" id="pfxTheme" aria-label="Switch light or dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
 <div class='page'>
 <div class='kicker'>Hotel market analysis</div>
 <h1>ITC Fortune and Storii: Middle-Level Room Explorer</h1>
@@ -221,13 +243,5 @@ window.__ent=ent; window.__monthly=monthly; window.__overall=overall; window.__s
 document.addEventListener('DOMContentLoaded',init);
 })();
 </script>
-<script id="pf-wrap-js">(function(){
-var NATIVE='light',R=document.documentElement,k='theme',t=null;
-try{t=localStorage.getItem(k)}catch(e){}
-if(!t){t='dark'}
-function ap(){R.classList.toggle('pf-dk',(t==='dark')!==(NATIVE==='dark'));b&&(b.textContent=t==='dark'?'Light mode':'Dark mode')}
-var bar=document.createElement('div');bar.className='pf-bar';
-bar.innerHTML='<a href="../reports/index.html">Back to portfolio</a><button type="button" id="pf-t"></button>';
-var b;document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(bar);b=document.getElementById('pf-t');b.onclick=function(){t=t==='dark'?'light':'dark';try{localStorage.setItem(k,t)}catch(e){}ap()};ap()});
-if((t==='dark')!==(NATIVE==='dark'))R.classList.add('pf-dk');
-})();</script></body></html>
+<script id="pf-theme-js">(function(){var R=document.documentElement,b=document.getElementById('pfxTheme');
+if(b)b.addEventListener('click',function(){var t=R.getAttribute('data-theme')==='light'?'dark':'light';R.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}});})();</script></body></html>
