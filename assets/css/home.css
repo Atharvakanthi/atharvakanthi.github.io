@@ -167,3 +167,10 @@ section{padding:96px 0}
 .cap .lk{flex-direction:column;gap:4px;font-size:14px}
 @media(max-width:900px){.capg{grid-template-columns:1fr}.cap{border-right:0;border-bottom:1px solid var(--line2);margin:0;padding:20px 0}.shots{aspect-ratio:1/1.1}}
 @media(prefers-reduced-motion:reduce){.shots img{animation:none;opacity:1;transform:none}}
+
+/* Justified text needs a wide enough measure that word gaps stay even.
+   Below that, left-align — this file loads last, so it's the one place
+   that needs to override every justified selector from both stylesheets. */
+@media(max-width:640px){
+  .sec-head p,.lede,.steps li p,.note,.tl p,.ov .read,.cpanel .read,.prose p,.just{text-align:left}
+}
