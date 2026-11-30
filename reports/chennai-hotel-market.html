@@ -100,14 +100,25 @@
 </style>
 
 <style id="pf-wrap">
-html.pf-dk{filter:invert(.92) hue-rotate(180deg);background:#fff}
-html.pf-dk img,html.pf-dk video,html.pf-dk .leaflet-container,html.pf-dk .pf-keep{filter:invert(1) hue-rotate(180deg)}
+html.pf-dk{color-scheme:dark;--navy:#a9c4ee;--navy2:#2a4e86;--navy3:#3a64a0;--gold:#e0a63a;--goldbg:#2a2415;--text:#e3eaf4;--muted:#9fb0c7;--line:#2b3a52;--panel:#151e2d;--panelborder:#26354d;background:#0d1420}
+html.pf-dk body{background:#0d1420;color:var(--text)}
+html.pf-dk .cover{background:linear-gradient(135deg,#142a4d 0%,#1c3b6b 65%,#26497d 100%)}
+html.pf-dk thead th,html.pf-dk .tag{background:#1d3a68;color:#fff}
+html.pf-dk .kpi{background:#151e2d;border-top-color:#4a76ad;box-shadow:none}
+html.pf-dk tbody tr:nth-child(even){background:#121a28}
+html.pf-dk .callout{border-color:#4a3d1c}
+html.pf-dk .up{color:#4fc38a}html.pf-dk .down{color:#ef7b7b}
+html.pf-dk .swatch{border-color:rgba(255,255,255,.25)}
+html.pf-dk .leaflet-container{background:#1a2230}
+html.pf-dk .leaflet-overlay-pane,html.pf-dk .swatch{filter:brightness(1.7)}
+html.pf-dk .leaflet-tile-pane{filter:brightness(.78) contrast(1.05) saturate(.85)}
+html.pf-dk .leaflet-popup-content-wrapper,html.pf-dk .leaflet-popup-tip,html.pf-dk .leaflet-control-layers{background:#151e2d;color:var(--text)}
+html.pf-dk .pf-bar a,html.pf-dk .pf-bar button{background:#e3eaf4;color:#10151f}
 html{overflow-x:hidden}
 .pf-bar{position:fixed;right:16px;bottom:16px;z-index:99999;display:flex;gap:8px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif}
 .pf-bar a,.pf-bar button{all:unset;cursor:pointer;box-sizing:border-box;padding:10px 16px;border-radius:999px;background:#10151f;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25);font:inherit}
 .pf-bar a:hover,.pf-bar button:hover{background:#26324a}
 .pf-bar a:focus-visible,.pf-bar button:focus-visible{outline:2px solid #6aa5ff;outline-offset:2px}
-html.pf-dk .pf-bar{filter:invert(1) hue-rotate(180deg)}
 @media print{.pf-bar{display:none}}
 </style></head>
 <body>
@@ -561,7 +572,13 @@ L.control.layers(null, {
 var NATIVE='light',R=document.documentElement,k='theme',t=null;
 try{t=localStorage.getItem(k)}catch(e){}
 if(!t){t='dark'}
-function ap(){R.classList.toggle('pf-dk',(t==='dark')!==(NATIVE==='dark'));b&&(b.textContent=t==='dark'?'Light mode':'Dark mode')}
+var ORIG=new Map(),CRE=/^(#[0-9a-f]{3,8}|rgba?\()/i;
+function toRGB(c){var m;if(c[0]==='#'){var h=c.slice(1);if(h.length===3)h=h.replace(/./g,'$&$&');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),1]}m=c.match(/[\d.]+/g);return [+m[0],+m[1],+m[2],m[3]==null?1:+m[3]]}
+function dkc(c){var q=toRGB(c),r=q[0]/255,g=q[1]/255,b2=q[2]/255,mx=Math.max(r,g,b2),mn=Math.min(r,g,b2),l=(mx+mn)/2,h=0,s=0,d=mx-mn;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b2)/d)%6:mx===g?(b2-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}
+l=Math.min(.9,Math.max(.1,1-l));var C=(1-Math.abs(2*l-1))*s,X=C*(1-Math.abs(h/60%2-1)),m=l-C/2,a=h<60?[C,X,0]:h<120?[X,C,0]:h<180?[0,C,X]:h<240?[0,X,C]:h<300?[X,0,C]:[C,0,X];return 'rgba('+a.map(function(v){return Math.round((v+m)*255)}).join(',')+','+q[3]+')'}
+function walk(o,dark,seen){if(!o||typeof o!=='object'||seen.has(o))return;seen.add(o);if(o.ctx||o.canvas&&o.config&&o===o.chart)return;for(var k in o){var v=o[k];if(typeof v==='string'&&CRE.test(v)){var rec=ORIG.get(o);if(!rec){rec={};ORIG.set(o,rec)}if(!(k in rec))rec[k]=v;o[k]=dark?dkc(rec[k]):rec[k]}else if(v&&typeof v==='object'&&k!=='_adapters'&&k!=='_parsed')walk(v,dark,seen)}}
+function charts(dark){if(!window.Chart)return;var seen=new WeakSet();walk(Chart.defaults,dark,new WeakSet());Object.keys(Chart.instances).forEach(function(i){var c=Chart.instances[i];walk(c.config.data,dark,seen);walk(c.options,dark,seen);c.update('none')})}
+function ap(){var dk=(t==='dark')!==(NATIVE==='dark');R.classList.toggle('pf-dk',dk);b&&(b.textContent=t==='dark'?'Light mode':'Dark mode');try{charts(dk)}catch(e){console.error(e)}}
 var bar=document.createElement('div');bar.className='pf-bar';
 bar.innerHTML='<a href="../reports/index.html">Back to portfolio</a><button type="button" id="pf-t"></button>';
 var b;document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(bar);b=document.getElementById('pf-t');b.onclick=function(){t=t==='dark'?'light':'dark';try{localStorage.setItem(k,t)}catch(e){}ap()};ap()});

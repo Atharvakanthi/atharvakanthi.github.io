@@ -871,14 +871,22 @@ footer{margin-top:60px;padding-top:12px;border-top:1px solid var(--line);font-si
 </style>
 
 <style id="pf-wrap">
-html.pf-dk{filter:invert(.92) hue-rotate(180deg);background:#fff}
-html.pf-dk img,html.pf-dk video,html.pf-dk .leaflet-container,html.pf-dk .pf-keep{filter:invert(1) hue-rotate(180deg)}
+html.pf-dk{color-scheme:dark;--blue:#6FA3F0;--navy:#BCD0F2;--ink:#E6ECF6;--muted:#9FAEC6;--line:#2A364C;--soft:#141C2A;--soft2:#1A2538;--paper:#0E1522;--warn:#E3B15C;--warnbg:#241E10;background:#0B111B}
+html.pf-dk body,html.pf-dk .topbar,html.pf-dk details,html.pf-dk .calc,html.pf-dk .pending,html.pf-dk .maplegend,html.pf-dk nav.toc{background:#0B111B}
+html.pf-dk .btn,html.pf-dk .tocbtn,html.pf-dk .chip,html.pf-dk .calc input[type=number],html.pf-dk .calc select,html.pf-dk .chip#street[aria-pressed="false"]{background:#141C2A;color:var(--ink);border-color:#33425C}
+html.pf-dk .tocbtn{color:var(--blue)}
+html.pf-dk th{border-bottom-color:#33425C}
+html.pf-dk tr.hl td{background:#1A2538!important}
+html.pf-dk img.hero,html.pf-dk .photos img{opacity:.88}
+html.pf-dk .logo img{background:#fff;padding:3px 8px;border-radius:4px}
+html.pf-dk .mapjump button{background:#141C2A;color:var(--blue);border-color:#33425C}
+html.pf-dk .mapjump button:hover{background:#1A2538}
+html.pf-dk .pf-bar a,html.pf-dk .pf-bar button{background:#E6ECF6;color:#10151f}
 html{overflow-x:hidden}
 .pf-bar{position:fixed;right:16px;bottom:16px;z-index:99999;display:flex;gap:8px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif}
 .pf-bar a,.pf-bar button{all:unset;cursor:pointer;box-sizing:border-box;padding:10px 16px;border-radius:999px;background:#10151f;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25);font:inherit}
 .pf-bar a:hover,.pf-bar button:hover{background:#26324a}
 .pf-bar a:focus-visible,.pf-bar button:focus-visible{outline:2px solid #6aa5ff;outline-offset:2px}
-html.pf-dk .pf-bar{filter:invert(1) hue-rotate(180deg)}
 @media print{.pf-bar{display:none}}
 </style></head>
 <body>
@@ -2112,7 +2120,9 @@ document.addEventListener('DOMContentLoaded', init);
 var NATIVE='light',R=document.documentElement,k='theme',t=null;
 try{t=localStorage.getItem(k)}catch(e){}
 if(!t){t='dark'}
-function ap(){R.classList.toggle('pf-dk',(t==='dark')!==(NATIVE==='dark'));b&&(b.textContent=t==='dark'?'Light mode':'Dark mode')}
+var BR0=null,BRD={blue:'#6FA3F0',navy:'#BCD0F2',ink:'#E6ECF6',slate:'#9FAEC6',line:'#2A364C',tier:{A:'#6FA3F0',B:'#9DC0F5',C:'#E6ECF6',D:'#7B89A3',E:'#46536B',REGION:'#4F86D4',U:'#5A6780'},series:['#6FA3F0','#9DC0F5','#E6ECF6','#7B89A3','#4F86D4','#46536B'],ramp:['#1B2A44','#27457A','#3A66B0','#5E8FDB','#9DC0F5']};
+function charts(dk){try{if(typeof BR==='undefined'||typeof drawAll!=='function')return;if(!BR0)BR0=JSON.parse(JSON.stringify(BR));var src=dk?BRD:BR0;Object.keys(src).forEach(function(k){BR[k]=JSON.parse(JSON.stringify(src[k]))});if(window.Chart){Chart.defaults.color=dk?'#9FAEC6':'#666'}drawAll()}catch(e){console.error(e)}}
+function ap(){var dk=(t==='dark')!==(NATIVE==='dark');R.classList.toggle('pf-dk',dk);b&&(b.textContent=t==='dark'?'Light mode':'Dark mode');charts(dk)}
 var bar=document.createElement('div');bar.className='pf-bar';
 bar.innerHTML='<a href="../reports/index.html">Back to portfolio</a><button type="button" id="pf-t"></button>';
 var b;document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(bar);b=document.getElementById('pf-t');b.onclick=function(){t=t==='dark'?'light':'dark';try{localStorage.setItem(k,t)}catch(e){}ap()};ap()});
