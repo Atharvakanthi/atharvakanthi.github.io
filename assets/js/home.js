@@ -13,7 +13,7 @@
   /* ---------- Smooth scrolling (Lenis) driving GSAP ScrollTrigger ---------- */
   var lenis = null;
   if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  if (window.Lenis && window.gsap && fine && !reduce) {
+  if (false && window.Lenis && window.gsap && fine && !reduce) { /* native scrolling: smoothed wheel scrolling felt laggy */
     lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, anchors: { offset: -72 } });
     if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
